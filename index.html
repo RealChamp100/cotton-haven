@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimpleStrip â€” The Easiest Way to Remove Wallpaper</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #2a3a5c;
+    --orange: #e8752a;
+    --orange-hover: #d4681f;
+    --cream: #faf8f5;
+    --white: #ffffff;
+    --grey-50: #f7f7f7;
+    --grey-100: #efefef;
+    --grey-200: #e0e0e0;
+    --grey-400: #999;
+    --grey-600: #666;
+    --grey-800: #333;
+    --green: #2d7a4f;
+    --green-light: #edf7f0;
+    --star: #f5a623;
+    --max-width: 1200px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--grey-800);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ============ ANNOUNCEMENT BAR ============ */
+  .announcement {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .announcement span { color: var(--orange); font-weight: 700; }
+
+  /* ============ HEADER ============ */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-100);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { height: 42px; }
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo-text .wallwik { font-size: 11px; color: var(--grey-400); font-family: 'DM Sans'; font-weight: 500; display: block; line-height: 1; }
+  .logo-text .simple { color: var(--navy); }
+  .logo-text .strip { color: var(--orange); }
+
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a {
+    text-decoration: none;
+    color: var(--grey-600);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--navy); }
+  nav a.active { color: var(--navy); font-weight: 600; }
+
+  .header-actions { display: flex; gap: 20px; align-items: center; }
+  .header-actions a { color: var(--grey-600); text-decoration: none; font-size: 14px; }
+  .cart-btn {
+    background: transparent;
+    color: var(--navy);
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+    line-height: 1;
+  }
+  .cart-btn:hover { color: var(--orange); }
+  .cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -6px;
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--cream);
+    padding: 60px 40px 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,117,42,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 520px; z-index: 1; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .hero-badge .stars { color: var(--star); }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--grey-600);
+    margin-bottom: 28px;
+  }
+  .hero-cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(232,117,42,0.3);
+  }
+  .btn-primary:hover { background: var(--orange-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,117,42,0.35); }
+  .btn-secondary {
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--grey-200);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--navy); }
+
+  .hero-image {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-image img {
+    width: 440px;
+    max-width: 100%;
+    border-radius: 16px;
+  }
+  .hero-image .product-img {
+    width: 440px;
+    height: 380px;
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-image .product-img img { width: 90%; object-fit: contain; }
+  .hero-float-badge {
+    position: absolute;
+    bottom: -16px;
+    left: -16px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-float-badge .check { color: var(--green); font-size: 18px; }
+
+  /* ============ TRUST BAR ============ */
+  .trust-bar {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    padding: 32px 40px;
+    border-bottom: 1px solid var(--grey-100);
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grey-600);
+  }
+  .trust-item .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .trust-item .icon.green { background: var(--green-light); color: var(--green); }
+  .trust-item .icon.blue { background: #eef2ff; color: var(--navy); }
+  .trust-item .icon.orange { background: #fef3ea; color: var(--orange); }
+
+  /* ============ PRODUCTS ============ */
+  .products {
+    padding: 80px 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .section-label {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--grey-600);
+    font-size: 16px;
+    margin-bottom: 50px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--grey-100);
+    border-radius: 14px;
+    padding: 28px;
+    transition: all 0.25s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    border-color: var(--grey-200);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+  .product-card.featured {
+    border: 2px solid var(--orange);
+    box-shadow: 0 4px 16px rgba(232,117,42,0.1);
+  }
+  .product-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--orange);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .product-image {
+    width: 100%;
+    height: 200px;
+    background: var(--grey-50);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .product-image img { width: 80%; height: auto; object-fit: contain; }
+  .product-image .placeholder {
+    width: 120px;
+    height: 120px;
+    background: var(--grey-200);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--grey-400);
+    font-size: 12px;
+  }
+  .product-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .product-card .coverage {
+    font-size: 13px;
+    color: var(--grey-400);
+    margin-bottom: 12px;
+  }
+  .product-card .features {
+    list-style: none;
+    margin-bottom: 20px;
+    flex-grow: 1;
+  }
+  .product-card .features li {
+    font-size: 13px;
+    color: var(--grey-600);
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .product-card .features li::before {
+    content: 'âœ“';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .product-price .amount {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .product-price .per-room {
+    font-size: 13px;
+    color: var(--grey-400);
+  }
+  .product-card .add-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+  }
+  .product-card .add-btn.primary {
+    background: var(--orange);
+    color: white;
+    box-shadow: 0 2px 8px rgba(232,117,42,0.25);
+  }
+  .product-card .add-btn.primary:hover { background: var(--orange-hover); }
+  .product-card .add-btn.secondary {
+    background: var(--grey-50);
+    color: var(--navy);
+    border: 1px solid var(--grey-200);
+  }
+  .product-card .add-btn.secondary:hover { background: var(--grey-100); }
+  .product-card .shipping-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .how-it-works {
+    background: var(--cream);
+    padding: 80px 40px;
+  }
+  .how-it-works .inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: 16.5%;
+    right: 16.5%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--navy));
+    opacity: 0.15;
+    z-index: 0;
+  }
+  .step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--orange);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .step h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .step p {
+    font-size: 14px;
+    color: var(--grey-600);
+    line-height: 1.5;
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  /* ============ COMPARISON ============ */
+  .comparison {
+    padding: 80px 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .comp-card {
+    padding: 36px;
+    border-radius: 14px;
+    position: relative;
+  }
+  .comp-card.theirs {
+    background: var(--grey-50);
+    border: 1px solid var(--grey-200);
+  }
+  .comp-card.ours {
+    background: linear-gradient(135deg, #1a2744 0%, #2a3a5c 100%);
+    color: white;
+  }
+  .comp-card .comp-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .comp-card.theirs .comp-label { color: var(--grey-400); }
+  .comp-card.ours .comp-label { color: var(--orange); }
+  .comp-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .comp-card.theirs h3 { color: var(--grey-800); }
+  .comp-list {
+    list-style: none;
+  }
+  .comp-list li {
+    padding: 10px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .comp-list li .icon-x { color: #d44; font-weight: 700; flex-shrink: 0; }
+  .comp-list li .icon-check { color: #4ade80; font-weight: 700; flex-shrink: 0; }
+  .comp-card.theirs .comp-list li { color: var(--grey-600); border-bottom: 1px solid var(--grey-100); }
+  .comp-card.ours .comp-list li { color: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  /* ============ REVIEWS ============ */
+  .reviews {
+    background: var(--cream);
+    padding: 80px 40px;
+  }
+  .reviews .inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .trustpilot-stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .trustpilot-stars .star { color: var(--star); font-size: 22px; }
+  .trustpilot-rating {
+    font-size: 14px;
+    color: var(--grey-400);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .trustpilot-rating a { color: var(--green); text-decoration: none; font-weight: 600; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--grey-100);
+  }
+  .review-stars {
+    color: var(--star);
+    font-size: 16px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .review-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--grey-600);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .review-author {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .review-verified {
+    font-size: 12px;
+    color: var(--grey-400);
+    font-weight: 400;
+  }
+
+  /* ============ VIDEO ============ */
+  .video-section {
+    padding: 80px 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .video-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .video-embed {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--grey-800);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  }
+  .video-embed .play-btn {
+    width: 72px;
+    height: 72px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 4px 20px rgba(232,117,42,0.4);
+    transition: transform 0.2s;
+  }
+  .video-embed:hover .play-btn { transform: scale(1.08); }
+  .video-embed .label {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .video-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .video-text p {
+    font-size: 16px;
+    color: var(--grey-600);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .video-text .stat-row {
+    display: flex;
+    gap: 32px;
+  }
+  .video-text .stat {
+    text-align: left;
+  }
+  .video-text .stat .number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .video-text .stat .label {
+    font-size: 13px;
+    color: var(--grey-400);
+  }
+
+  /* ============ GUARANTEE ============ */
+  .guarantee {
+    background: var(--navy);
+    padding: 60px 40px;
+    text-align: center;
+    color: white;
+  }
+  .guarantee .inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .guarantee .shield { font-size: 48px; margin-bottom: 16px; }
+  .guarantee h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+  .guarantee p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .guarantee a {
+    color: var(--orange);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .guarantee a:hover { text-decoration: underline; }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    padding: 80px 40px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .final-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .final-cta p {
+    font-size: 16px;
+    color: var(--grey-600);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background: var(--grey-50);
+    border-top: 1px solid var(--grey-100);
+    padding: 60px 40px 30px;
+  }
+  .footer-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-brand .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .footer-brand .footer-logo .strip { color: var(--orange); }
+  .footer-brand p {
+    font-size: 13px;
+    color: var(--grey-400);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: var(--grey-600);
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--navy); }
+  .footer-bottom {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--grey-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--grey-400);
+  }
+  .payment-icons { display: flex; gap: 8px; }
+  .payment-icons span {
+    background: white;
+    border: 1px solid var(--grey-200);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--grey-600);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; padding: 40px 24px 50px; gap: 40px; text-align: center; }
+    .hero h1 { font-size: 36px; }
+    .hero-cta { justify-content: center; }
+    .hero-image .product-img { width: 340px; height: 300px; margin: 0 auto; }
+    .product-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid::before { display: none; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .video-container { grid-template-columns: 1fr; gap: 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .trust-bar { gap: 24px; }
+    nav { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 30px; }
+    .section-title { font-size: 28px; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .trust-bar { flex-direction: column; align-items: center; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+    .video-text .stat-row { gap: 20px; }
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp 0.6s ease-out; }
+  .hero-image { animation: fadeUp 0.6s ease-out 0.15s both; }
+  .trust-item { animation: fadeUp 0.4s ease-out both; }
+  .trust-item:nth-child(1) { animation-delay: 0.3s; }
+  .trust-item:nth-child(2) { animation-delay: 0.4s; }
+  .trust-item:nth-child(3) { animation-delay: 0.5s; }
+  .trust-item:nth-child(4) { animation-delay: 0.6s; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  <span>FREE SHIPPING</span> on all orders over $50 &nbsp;Â·&nbsp; 100% Satisfaction Guarantee &nbsp;Â·&nbsp; â­ Rated 4.6/5 on Trustpilot
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="/" class="logo-text">
+    <div>
+      <span class="wallwik">Wallwik</span>
+      <span><span class="simple">Simple</span><span class="strip">Strip</span></span>
+    </div>
+  </a>
+  <nav>
+    <a href="/" class="active">Home</a>
+    <a href="/pages/how-to-remove-wallpaper">How It Works</a>
+    <a href="/pages/benefits">Benefits</a>
+    <a href="/collections/wallpaper-removal-products">Products</a>
+    <a href="/collections/professional-products">Contractors</a>
+  </nav>
+  <div class="header-actions">
+    <a href="/account">Log in</a>
+    <button class="cart-btn" aria-label="Cart">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-badge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="stars">â˜…â˜…â˜…â˜…â˜…</span> Rated 4.6/5 on Trustpilot
+    </div>
+    <h1>Remove wallpaper in hours, <em>not days.</em></h1>
+    <p>SimpleStrip's HydroSheets lock solution against your walls â€” dissolving paste so wallpaper peels off in clean sheets. No steam damage. No toxic chemicals. No all-weekend scraping.</p>
+    <div class="hero-cta">
+      <a href="/products/small-project-wallpaper-removal-kit" class="btn-primary">Shop Kits â†’</a>
+      <a href="https://www.youtube.com/watch?v=5y36qwfYF8s" class="btn-secondary">â–¶ Watch It Work</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="product-img">
+      <img src="https://www.simplestrip.com/cdn/shop/products/SimpleStripSmallProjectKit_1400x.png?v=1681495314" alt="SimpleStrip Small Project Wallpaper Removal Kit">
+      <div class="hero-float-badge">
+        <span class="check">âœ“</span> Free shipping over $50
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="icon green">ðŸšš</div>
+    Free shipping over $50
+  </div>
+  <div class="trust-item">
+    <div class="icon blue">ðŸ›¡ï¸</div>
+    100% money-back guarantee
+  </div>
+  <div class="trust-item">
+    <div class="icon orange">ðŸŒ±</div>
+    Non-toxic &amp; biodegradable
+  </div>
+  <div class="trust-item">
+    <div class="icon green">ðŸ‘¥</div>
+    1M+ satisfied customers
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="section-label">Choose Your Kit</div>
+  <h2 class="section-title">Everything You Need in One Box</h2>
+  <p class="section-subtitle">Each kit includes HydroSheets, Power Solution, scoring tool, pressure sprayer, and a free skimmer. Just add warm water.</p>
+
+  <div class="product-grid">
+
+    <!-- Small Kit -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://www.simplestrip.com/cdn/shop/products/SimpleStripSmallProjectKit_1400x.png?v=1681495314" alt="Small Project Kit">
+      </div>
+      <h3>Small Project Kit</h3>
+      <div class="coverage">Up to 1,000 sq ft Â· 2 rooms</div>
+      <ul class="features">
+        <li>6 HydroSheets (reusable 50x)</li>
+        <li>1 bottle Power Solution (8 gallons)</li>
+        <li>Scoring tool + pressure sprayer</li>
+        <li>FREE skimmer tool included</li>
+      </ul>
+      <div class="product-price">
+        <span class="amount">$54.95</span>
+        <span class="per-room">~$27/room</span>
+      </div>
+      <a href="/products/small-project-wallpaper-removal-kit" class="add-btn secondary">View Kit</a>
+      <div class="shipping-note">âœ“ Free shipping</div>
+    </div>
+
+    <!-- Large Kit -->
+    <div class="product-card featured">
+      <div class="product-badge">MOST POPULAR</div>
+      <div class="product-image">
+        <img src="https://www.simplestrip.com/cdn/shop/products/LargeWallpaperRemovalKit_1400x.png?v=1681567866" alt="Large Project Kit">
+      </div>
+      <h3>Large Project Kit</h3>
+      <div class="coverage">Up to 2,000 sq ft Â· 4 rooms</div>
+      <ul class="features">
+        <li>12 HydroSheets (reusable 50x)</li>
+        <li>2 bottles Power Solution (16 gallons)</li>
+        <li>Scoring tool + pressure sprayer</li>
+        <li>FREE skimmer tool included</li>
+        <li><strong>Save $26.94 vs buying separately</strong></li>
+      </ul>
+      <div class="product-price">
+        <span class="amount">$79.95</span>
+        <span class="per-room">~$20/room</span>
+      </div>
+      <a href="/products/large-project-wallpaper-removal-kit" class="add-btn primary">View Kit</a>
+      <div class="shipping-note">âœ“ Free shipping</div>
+    </div>
+
+    <!-- Professional Kit -->
+    <div class="product-card">
+      <div class="product-image">
+        <div class="placeholder">PRO KIT</div>
+      </div>
+      <h3>Professional Kit</h3>
+      <div class="coverage">Up to 4,000 sq ft Â· 8+ rooms</div>
+      <ul class="features">
+        <li>24 HydroSheets (reusable 50x)</li>
+        <li>4 bottles Power Solution (32 gallons)</li>
+        <li>Scoring tool + pressure sprayer</li>
+        <li>FREE skimmer tool included</li>
+        <li><strong>Best value for contractors</strong></li>
+      </ul>
+      <div class="product-price">
+        <span class="amount">$94.95</span>
+        <span class="per-room">~$12/room</span>
+      </div>
+      <a href="/products/professional-wallpaper-removal-kit" class="add-btn secondary">View Kit</a>
+      <div class="shipping-note">âœ“ Free shipping</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <div class="inner">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three Steps. That's It.</h2>
+    <p class="section-subtitle">No experience needed. Most customers finish a room in 2-3 hours.</p>
+
+    <div class="steps-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Score</h4>
+        <p>Run the scoring tool across your wallpaper to create tiny perforations so the solution can reach the paste</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Soak</h4>
+        <p>Mix Power Solution with warm water, soak the HydroSheets, and press them against the wall to lock in moisture</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Strip</h4>
+        <p>After 15-20 minutes, peel the wallpaper away in large, clean sheets â€” no scraping needed</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comparison">
+  <div class="section-label">Why SimpleStrip</div>
+  <h2 class="section-title">The Old Way vs The Easy Way</h2>
+
+  <div class="comparison-grid">
+    <div class="comp-card theirs">
+      <div class="comp-label">Traditional Methods</div>
+      <h3>Steamers, scrapers &amp; spray bottles</h3>
+      <ul class="comp-list">
+        <li><span class="icon-x">âœ•</span> Solution runs down the wall before it works</li>
+        <li><span class="icon-x">âœ•</span> Steam damages drywall and cracks plaster</li>
+        <li><span class="icon-x">âœ•</span> Hours of scraping tiny, stubborn scraps</li>
+        <li><span class="icon-x">âœ•</span> Toxic chemical fumes in your home</li>
+        <li><span class="icon-x">âœ•</span> A full weekend per room</li>
+      </ul>
+    </div>
+    <div class="comp-card ours">
+      <div class="comp-label">SimpleStrip</div>
+      <h3>HydroSheets lock solution where it works</h3>
+      <ul class="comp-list">
+        <li><span class="icon-check">âœ“</span> Sheets hold moisture against the wall for sustained penetration</li>
+        <li><span class="icon-check">âœ“</span> No steam â€” safe for drywall and plaster</li>
+        <li><span class="icon-check">âœ“</span> Wallpaper peels off in large, clean sheets</li>
+        <li><span class="icon-check">âœ“</span> Non-toxic, biodegradable formula</li>
+        <li><span class="icon-check">âœ“</span> 2-3 hours per room</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="inner">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title" style="margin-bottom: 8px;">What Our Customers Say</h2>
+    <div class="trustpilot-stars">
+      <span class="star">â˜…</span><span class="star">â˜…</span><span class="star">â˜…</span><span class="star">â˜…</span><span class="star">â˜…</span>
+    </div>
+    <div class="trustpilot-rating">Rated <strong>4.6 out of 5</strong> on <a href="https://www.trustpilot.com/review/simplestrip.com" target="_blank">Trustpilot</a></div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
+        <p>"It took me 3 days to take off the wallpaper in one room using a steamer and it took me a few hours to take the wallpaper off in one whole room using Simple Strip. Highly recommended."</p>
+        <div class="review-author">Storm <span class="review-verified">Â· Verified buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
+        <p>"This system was sooooo much easier than any we have used! The cloth allows the soaking agent to truly soak in and you just peel it off!"</p>
+        <div class="review-author">Grace <span class="review-verified">Â· Verified buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
+        <p>"I was a bit skeptical of having the paper 'fall' off the walls as shown in the video â€” this product is amazing, it worked EXACTLY as described!"</p>
+        <div class="review-author">C. Bosco <span class="review-verified">Â· Verified buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
+        <p>"This brilliant piece of kit helped my husband and I strip our rather big hall, stairs and landing of woodchip in a day. Left the walls intact too!"</p>
+        <div class="review-author">Mrs B <span class="review-verified">Â· Verified buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
+        <p>"Having removed wallpaper before, I did not realize it could be this easy! My paper has been up for 35 years and I figured it would never come off."</p>
+        <div class="review-author">Sherry L <span class="review-verified">Â· Verified buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
+        <p>"It's truly a miracle product! The sheets that you use to get the Simple Strip on the wall is pure genius. Don't hesitate for a second."</p>
+        <div class="review-author">Valerie F <span class="review-verified">Â· Verified buyer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <div class="video-container">
+    <a href="https://www.youtube.com/watch?v=5y36qwfYF8s" class="video-embed" target="_blank">
+      <div class="play-btn">â–¶</div>
+      <div class="label">ðŸ“º Featured on the DIY Network</div>
+    </a>
+    <div class="video-text">
+      <h2>See SimpleStrip in action on the DIY Network</h2>
+      <p>Watch how SimpleStrip removes wallpaper in minutes â€” no steam, no scraping, no damage. Featured on national television as the easiest wallpaper removal system available.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="number">3x</div>
+          <div class="label">Faster than steam</div>
+        </div>
+        <div class="stat">
+          <div class="number">1M+</div>
+          <div class="label">Customers served</div>
+        </div>
+        <div class="stat">
+          <div class="number">0</div>
+          <div class="label">Toxic chemicals</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+  <div class="inner">
+    <div class="shield">ðŸ›¡ï¸</div>
+    <h2>100% Satisfaction Guarantee</h2>
+    <p>If SimpleStrip doesn't make your wallpaper removal easier, faster, and cleaner than any method you've tried before â€” we'll give you your money back. No questions asked.</p>
+    <a href="/pages/guarantee">Read Our Full Guarantee â†’</a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to stop scraping?</h2>
+  <p>Join over 1 million customers who've discovered the easy way to remove wallpaper. Free shipping on all kits.</p>
+  <a href="/collections/wallpaper-removal-products" class="btn-primary">Shop All Kits â†’</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Simple<span class="strip">Strip</span></div>
+      <p>The easiest way to remove wallpaper. Trusted by over 1 million customers worldwide since 2005.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="/products/small-project-wallpaper-removal-kit">Small Project Kit</a>
+      <a href="/products/large-project-wallpaper-removal-kit">Large Project Kit</a>
+      <a href="/products/professional-wallpaper-removal-kit">Professional Kit</a>
+      <a href="/products/power-solution-wallpaper-stripper">Power Solution</a>
+      <a href="/collections/wallpaper-removal-products">All Products</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="/pages/how-to-remove-wallpaper">How to Remove Wallpaper</a>
+      <a href="/pages/faqs">FAQs</a>
+      <a href="/pages/guarantee">Satisfaction Guarantee</a>
+      <a href="/pages/customer-support">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="/pages/shipping-policy">Shipping Policy</a>
+      <a href="/pages/return-policy">Return Policy</a>
+      <a href="/pages/privacy-policy">Privacy Policy</a>
+      <a href="/pages/terms-of-service">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Â© 2026 Wallwik SimpleStrip. All rights reserved.</span>
+    <div class="payment-icons">
+      <span>Visa</span>
+      <span>Mastercard</span>
+      <span>Amex</span>
+      <span>Apple Pay</span>
+      <span>Google Pay</span>
+      <span>Shop Pay</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
