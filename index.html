@@ -3,1205 +3,1142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SimpleStrip â€” The Easiest Way to Remove Wallpaper</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<meta name="description" content="Cotton Haven Australia — Australian-owned premium uniform manufacturer. Corporate, healthcare, school, hospitality and workwear. Factory-direct supply to Australia, NZ, UK, USA and Europe.">
+<title>Cotton Haven Australia — Uniform Manufacturing Without Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1a2744;
-    --navy-light: #2a3a5c;
-    --orange: #e8752a;
-    --orange-hover: #d4681f;
-    --cream: #faf8f5;
-    --white: #ffffff;
-    --grey-50: #f7f7f7;
-    --grey-100: #efefef;
-    --grey-200: #e0e0e0;
-    --grey-400: #999;
-    --grey-600: #666;
-    --grey-800: #333;
-    --green: #2d7a4f;
-    --green-light: #edf7f0;
-    --star: #f5a623;
-    --max-width: 1200px;
-  }
+:root {
+  --ink: #0C1B2B;
+  --ink-60: rgba(12,27,43,0.6);
+  --ink-30: rgba(12,27,43,0.3);
+  --ink-10: rgba(12,27,43,0.08);
+  --azure: #1A5F8E;
+  --azure-light: #2478B0;
+  --azure-xlight: #EBF4FB;
+  --gold: #B8892A;
+  --gold-light: #F5EDD8;
+  --cream: #F8F5F0;
+  --white: #FFFFFF;
+  --border: rgba(12,27,43,0.1);
+  --border-strong: rgba(12,27,43,0.18);
+  --r: 4px;
+  --r-lg: 8px;
+  --ease: cubic-bezier(0.25,0.46,0.45,0.94);
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--grey-800);
-    background: var(--white);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--azure);
+}
+.eyebrow::before{content:'';display:block;width:24px;height:1.5px;background:var(--azure);}
 
-  /* ============ ANNOUNCEMENT BAR ============ */
-  .announcement {
-    background: var(--navy);
-    color: white;
-    text-align: center;
-    padding: 10px 20px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-  }
-  .announcement span { color: var(--orange); font-weight: 700; }
+/* ===================== TOPBAR ===================== */
+.topbar{background:var(--ink);padding:8px 0;font-size:12px;color:rgba(255,255,255,0.6)}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.topbar-item{display:flex;align-items:center;gap:6px}
+.topbar-item a{color:rgba(255,255,255,0.6);transition:color .2s}
+.topbar-item a:hover{color:#fff}
+.topbar-sep{width:1px;height:10px;background:rgba(255,255,255,0.15)}
 
-  /* ============ HEADER ============ */
-  .header {
-    background: var(--white);
-    border-bottom: 1px solid var(--grey-100);
-    padding: 16px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .logo { height: 42px; }
-  .logo-text {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    color: var(--navy);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .logo-text .wallwik { font-size: 11px; color: var(--grey-400); font-family: 'DM Sans'; font-weight: 500; display: block; line-height: 1; }
-  .logo-text .simple { color: var(--navy); }
-  .logo-text .strip { color: var(--orange); }
+/* ===================== HEADER ===================== */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 32px;max-width:1200px;margin:0 auto;gap:32px;
+}
+.logo{flex-shrink:0;display:flex;flex-direction:column;gap:1px}
+.logo-name{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  color:var(--ink);line-height:1;letter-spacing:0.02em;
+}
+.logo-sub{font-size:9.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--azure)}
+.main-nav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+.nav-link{
+  font-size:13px;font-weight:500;color:var(--ink-60);
+  padding:7px 13px;border-radius:var(--r);transition:all .2s;white-space:nowrap;
+}
+.nav-link:hover{color:var(--azure);background:var(--azure-xlight)}
+.nav-link.active{color:var(--ink)}
+.header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  font-size:13px;font-weight:500;color:var(--ink-60);
+  padding:8px 16px;border-radius:var(--r);
+  border:1px solid var(--border-strong);
+  transition:all .2s;
+}
+.btn-cta{
+  font-size:13px;font-weight:600;color:var(--white);
+  background:var(--azure);padding:9px 20px;
+  border-radius:var(--r);transition:all .2s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn-cta:hover{background:var(--azure-light);transform:translateY(-1px);box-shadow:0 6px 18px rgba(26,95,142,0.28)}
+.btn-cta svg{width:14px;height:14px;transition:transform .2s}
+.btn-cta:hover svg{transform:translateX(3px)}
 
-  nav { display: flex; gap: 32px; align-items: center; }
-  nav a {
-    text-decoration: none;
-    color: var(--grey-600);
-    font-size: 14px;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--navy); }
-  nav a.active { color: var(--navy); font-weight: 600; }
+/* ===================== HERO ===================== */
+.hero{
+  min-height:88vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:var(--white);padding:64px 0 0;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:80vh;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:64px 64px 80px 32px;
+}
+.hero-right{
+  position:relative;background:var(--cream);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;
+  min-height:600px;display:flex;align-items:flex-end;
+}
+.hero-right-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  background:#c4d4e4;
+  position:absolute;inset:0;
+}
+.hero-right-inner svg{width:52px;height:52px;opacity:.3}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(46px,5.5vw,76px);
+  font-weight:600;line-height:1.05;
+  letter-spacing:-0.015em;color:var(--ink);
+  margin:16px 0 8px;
+}
+.hero-tagline em{font-style:italic;color:var(--azure)}
+.hero-sub{
+  font-size:clamp(17px,1.8vw,20px);font-weight:300;
+  color:var(--ink-60);letter-spacing:0.04em;
+  margin-bottom:20px;
+}
+.hero-body{
+  font-size:15px;color:var(--ink-60);line-height:1.8;
+  max-width:500px;margin-bottom:36px;
+}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  font-size:14px;font-weight:600;color:var(--white);
+  background:var(--azure);padding:14px 28px;
+  border-radius:var(--r);transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--azure-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,95,142,0.3)}
+.btn-primary svg{width:15px;height:15px;transition:transform .2s}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-secondary{
+  font-size:14px;font-weight:500;color:var(--ink);
+  padding:13px 24px;border-radius:var(--r);
+  border:1.5px solid var(--border-strong);transition:all .2s;
+}
+.btn-secondary:hover{border-color:var(--azure);color:var(--azure)}
+.hero-metrics{
+  display:flex;align-items:center;gap:0;
+  margin-top:52px;padding-top:36px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.metric{flex:1;min-width:90px;padding:0 24px 0 0}
+.metric:first-child{padding-left:0}
+.metric+.metric{border-left:1px solid var(--border);padding-left:24px}
+.metric-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3vw,40px);font-weight:600;
+  color:var(--ink);line-height:1;
+}
+.metric-num span{font-size:.55em;vertical-align:super;color:var(--azure)}
+.metric-label{font-size:11px;color:var(--ink-60);margin-top:4px;line-height:1.4;max-width:80px}
+.hero-badge{
+  position:absolute;bottom:32px;left:-16px;
+  background:var(--white);border-radius:var(--r-lg);
+  padding:14px 18px;border:1px solid var(--border);
+  box-shadow:0 8px 32px rgba(12,27,43,0.1);
+  display:flex;align-items:center;gap:12px;min-width:220px;
+}
+.badge-dot{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--azure-xlight);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.badge-dot svg{width:18px;height:18px;color:var(--azure)}
+.badge-info-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
+.badge-info-sub{font-size:11.5px;color:var(--ink-60);margin-top:2px}
 
-  .header-actions { display: flex; gap: 20px; align-items: center; }
-  .header-actions a { color: var(--grey-600); text-decoration: none; font-size: 14px; }
-  .cart-btn {
-    background: transparent;
-    color: var(--navy);
-    border: none;
-    padding: 8px;
-    border-radius: 6px;
-    font-size: 22px;
-    cursor: pointer;
-    transition: color 0.2s;
-    position: relative;
-    line-height: 1;
-  }
-  .cart-btn:hover { color: var(--orange); }
-  .cart-badge {
-    position: absolute;
-    top: -2px;
-    right: -6px;
-    background: var(--orange);
-    color: white;
-    font-size: 10px;
-    font-weight: 700;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+/* ===================== MARKET STRIP ===================== */
+.market-strip{background:var(--azure);padding:14px 0;overflow:hidden}
+.market-inner{
+  display:flex;align-items:center;justify-content:center;
+  gap:28px;flex-wrap:wrap;
+}
+.market-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.88);
+  white-space:nowrap;
+}
+.market-sep{color:rgba(255,255,255,0.25);font-size:16px}
 
-  /* ============ HERO ============ */
-  .hero {
-    background: var(--cream);
-    padding: 60px 40px 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 60px;
-    max-width: 100%;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(232,117,42,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-content { max-width: 520px; z-index: 1; }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: white;
-    padding: 6px 14px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--green);
-    margin-bottom: 20px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  }
-  .hero-badge .stars { color: var(--star); }
-  .hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 48px;
-    line-height: 1.15;
-    color: var(--navy);
-    margin-bottom: 18px;
-  }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--orange);
-  }
-  .hero p {
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--grey-600);
-    margin-bottom: 28px;
-  }
-  .hero-cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--orange);
-    color: white;
-    border: none;
-    padding: 16px 32px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(232,117,42,0.3);
-  }
-  .btn-primary:hover { background: var(--orange-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,117,42,0.35); }
-  .btn-secondary {
-    background: white;
-    color: var(--navy);
-    border: 2px solid var(--grey-200);
-    padding: 14px 28px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--navy); }
+/* ===================== ABOUT ===================== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative}
+.about-img{
+  border-radius:var(--r-lg);overflow:hidden;height:480px;
+  background:linear-gradient(145deg,#d4e4f0 0%,#b8cfe0 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  color:rgba(12,27,43,0.3);font-size:13px;font-weight:500;
+}
+.about-img svg{width:48px;height:48px;opacity:.3}
+.about-accent{
+  position:absolute;bottom:-24px;right:-24px;
+  background:var(--gold-light);border-radius:var(--r-lg);padding:20px 24px;
+  border:1px solid rgba(184,137,42,0.2);
+  font-family:'Cormorant Garamond',serif;
+}
+.accent-num{font-size:36px;font-weight:600;color:var(--gold);line-height:1}
+.accent-label{font-size:12px;color:var(--ink-60);margin-top:3px;font-family:'DM Sans',sans-serif}
+.about-content .eyebrow{margin-bottom:14px}
+.about-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3vw,42px);font-weight:600;line-height:1.15;
+  letter-spacing:-0.01em;color:var(--ink);margin-bottom:20px;
+}
+.about-lead{font-size:17px;color:var(--ink-60);line-height:1.75;margin-bottom:14px}
+.about-body{font-size:14.5px;color:var(--ink-60);line-height:1.8;margin-bottom:14px}
+.about-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border-radius:var(--r-lg);overflow:hidden;margin-top:32px;
+}
+.astat{background:var(--white);padding:18px 12px;text-align:center}
+.astat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:var(--azure);line-height:1
+}
+.astat-label{font-size:10.5px;color:var(--ink-60);margin-top:4px;line-height:1.3}
 
-  .hero-image {
-    position: relative;
-    z-index: 1;
-  }
-  .hero-image img {
-    width: 440px;
-    max-width: 100%;
-    border-radius: 16px;
-  }
-  .hero-image .product-img {
-    width: 440px;
-    height: 380px;
-    background: white;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    overflow: hidden;
-    position: relative;
-  }
-  .hero-image .product-img img { width: 90%; object-fit: contain; }
-  .hero-float-badge {
-    position: absolute;
-    bottom: -16px;
-    left: -16px;
-    background: white;
-    padding: 12px 18px;
-    border-radius: 10px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .hero-float-badge .check { color: var(--green); font-size: 18px; }
+/* ===================== INDUSTRIES ===================== */
+.industries-header{text-align:center;max-width:600px;margin:0 auto 48px}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3.5vw,44px);font-weight:600;
+  line-height:1.12;letter-spacing:-0.01em;color:var(--ink);
+  margin-top:12px;
+}
+.section-sub{font-size:15px;color:var(--ink-60);line-height:1.7;margin-top:12px}
+.industries-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.ind-card{
+  border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--border);background:var(--white);
+  transition:all .3s var(--ease);cursor:pointer;
+}
+.ind-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(12,27,43,0.1);border-color:rgba(26,95,142,0.3)}
+.ind-img{
+  height:172px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.ind-img-bg{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.ind-card:hover .ind-img-bg{transform:scale(1.06)}
+.ind-placeholder{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;color:rgba(12,27,43,0.25);font-size:12px;
+}
+.ind-placeholder svg{width:32px;height:32px;opacity:.3}
+.ind-body{padding:16px 18px 18px}
+.ind-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.ind-desc{font-size:12.5px;color:var(--ink-60);line-height:1.55;margin-bottom:12px}
+.ind-link{
+  font-size:12px;font-weight:600;color:var(--azure);
+  display:inline-flex;align-items:center;gap:4px;
+  transition:gap .2s;
+}
+.ind-card:hover .ind-link{gap:8px}
+.ind-link svg{width:11px;height:11px}
 
-  /* ============ TRUST BAR ============ */
-  .trust-bar {
-    display: flex;
-    justify-content: center;
-    gap: 48px;
-    padding: 32px 40px;
-    border-bottom: 1px solid var(--grey-100);
-    flex-wrap: wrap;
-  }
-  .trust-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--grey-600);
-  }
-  .trust-item .icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-  }
-  .trust-item .icon.green { background: var(--green-light); color: var(--green); }
-  .trust-item .icon.blue { background: #eef2ff; color: var(--navy); }
-  .trust-item .icon.orange { background: #fef3ea; color: var(--orange); }
+/* ===================== WHY CHOOSE ===================== */
+.why-layout{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.why-sticky{position:sticky;top:100px}
+.why-sticky .eyebrow{margin-bottom:14px}
+.why-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3vw,38px);font-weight:600;
+  line-height:1.15;color:var(--ink);margin-bottom:16px;
+}
+.why-intro{font-size:14.5px;color:var(--ink-60);line-height:1.8;margin-bottom:28px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:16px;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--white);
+  transition:all .2s;
+}
+.why-item:hover{border-color:rgba(26,95,142,0.25);background:var(--azure-xlight)}
+.why-icon{
+  width:32px;height:32px;border-radius:var(--r);flex-shrink:0;
+  background:var(--azure-xlight);
+  display:flex;align-items:center;justify-content:center;
+}
+.why-icon svg{width:16px;height:16px;color:var(--azure)}
+.why-text{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4;padding-top:6px}
+.why-featured{
+  grid-column:1/-1;
+  display:flex;align-items:center;gap:14px;
+  padding:18px 20px;border-radius:var(--r-lg);
+  border:1px solid rgba(26,95,142,0.2);
+  background:var(--azure-xlight);
+}
+.why-featured .why-icon{background:rgba(26,95,142,0.12)}
+.why-featured .why-text{font-size:13.5px;color:var(--azure);font-weight:600}
 
-  /* ============ PRODUCTS ============ */
-  .products {
-    padding: 80px 40px;
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-  .section-label {
-    text-transform: uppercase;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--orange);
-    margin-bottom: 10px;
-    text-align: center;
-  }
-  .section-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 36px;
-    color: var(--navy);
-    text-align: center;
-    margin-bottom: 12px;
-  }
-  .section-subtitle {
-    text-align: center;
-    color: var(--grey-600);
-    font-size: 16px;
-    margin-bottom: 50px;
-    max-width: 550px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-  }
+/* ===================== FEATURE BLOCKS ===================== */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-card{
+  padding:32px 28px;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--white);
+  transition:all .3s var(--ease);position:relative;overflow:hidden;
+}
+.feat-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--azure);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);
+}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(12,27,43,0.08)}
+.feat-card:hover::after{transform:scaleX(1)}
+.feat-icon{
+  width:46px;height:46px;border-radius:var(--r-lg);
+  background:var(--azure-xlight);margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+.feat-icon svg{width:22px;height:22px;color:var(--azure)}
+.feat-title{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.feat-body{font-size:13.5px;color:var(--ink-60);line-height:1.75}
 
-  .product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .product-card {
-    background: var(--white);
-    border: 1px solid var(--grey-100);
-    border-radius: 14px;
-    padding: 28px;
-    transition: all 0.25s;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-  .product-card:hover {
-    border-color: var(--grey-200);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    transform: translateY(-2px);
-  }
-  .product-card.featured {
-    border: 2px solid var(--orange);
-    box-shadow: 0 4px 16px rgba(232,117,42,0.1);
-  }
-  .product-badge {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--orange);
-    color: white;
-    padding: 4px 16px;
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-  }
-  .product-image {
-    width: 100%;
-    height: 200px;
-    background: var(--grey-50);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    overflow: hidden;
-  }
-  .product-image img { width: 80%; height: auto; object-fit: contain; }
-  .product-image .placeholder {
-    width: 120px;
-    height: 120px;
-    background: var(--grey-200);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--grey-400);
-    font-size: 12px;
-  }
-  .product-card h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-  .product-card .coverage {
-    font-size: 13px;
-    color: var(--grey-400);
-    margin-bottom: 12px;
-  }
-  .product-card .features {
-    list-style: none;
-    margin-bottom: 20px;
-    flex-grow: 1;
-  }
-  .product-card .features li {
-    font-size: 13px;
-    color: var(--grey-600);
-    padding: 4px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    line-height: 1.4;
-  }
-  .product-card .features li::before {
-    content: 'âœ“';
-    color: var(--green);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .product-price {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .product-price .amount {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .product-price .per-room {
-    font-size: 13px;
-    color: var(--grey-400);
-  }
-  .product-card .add-btn {
-    width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    border: none;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    text-align: center;
-    display: block;
-  }
-  .product-card .add-btn.primary {
-    background: var(--orange);
-    color: white;
-    box-shadow: 0 2px 8px rgba(232,117,42,0.25);
-  }
-  .product-card .add-btn.primary:hover { background: var(--orange-hover); }
-  .product-card .add-btn.secondary {
-    background: var(--grey-50);
-    color: var(--navy);
-    border: 1px solid var(--grey-200);
-  }
-  .product-card .add-btn.secondary:hover { background: var(--grey-100); }
-  .product-card .shipping-note {
-    text-align: center;
-    font-size: 12px;
-    color: var(--green);
-    font-weight: 500;
-    margin-top: 8px;
-  }
+/* ===================== PROCESS ===================== */
+.process-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:0;
+  margin-top:52px;position:relative;
+}
+.process-grid::before{
+  content:'';position:absolute;
+  top:27px;left:calc(100%/14);right:calc(100%/14);
+  height:1.5px;background:var(--border);z-index:0;
+}
+.proc-step{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 6px;position:relative;z-index:1;
+}
+.proc-dot{
+  width:54px;height:54px;border-radius:50%;
+  background:var(--white);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;transition:all .25s;
+}
+.proc-dot svg{width:20px;height:20px;color:var(--ink-60);transition:color .25s}
+.proc-step:hover .proc-dot{border-color:var(--azure);background:var(--azure-xlight)}
+.proc-step:hover .proc-dot svg{color:var(--azure)}
+.proc-title{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:3px}
+.proc-desc{font-size:10.5px;color:var(--ink-60);line-height:1.4}
+.process-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:40px;padding-top:32px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px;
+}
+.proc-note{font-size:14px;color:var(--ink-60);max-width:560px;line-height:1.7}
 
-  /* ============ HOW IT WORKS ============ */
-  .how-it-works {
-    background: var(--cream);
-    padding: 80px 40px;
-  }
-  .how-it-works .inner {
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-    position: relative;
-  }
-  .steps-grid::before {
-    content: '';
-    position: absolute;
-    top: 44px;
-    left: 16.5%;
-    right: 16.5%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--orange), var(--navy));
-    opacity: 0.15;
-    z-index: 0;
-  }
-  .step {
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-  .step-number {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: white;
-    border: 2px solid var(--orange);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 18px;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--orange);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  }
-  .step h4 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 8px;
-  }
-  .step p {
-    font-size: 14px;
-    color: var(--grey-600);
-    line-height: 1.5;
-    max-width: 220px;
-    margin: 0 auto;
-  }
+/* ===================== TESTIMONIALS ===================== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.testi-card{
+  padding:28px;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--white);
+  transition:border-color .2s;
+}
+.testi-card:hover{border-color:rgba(26,95,142,0.2)}
+.testi-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:17px;color:var(--ink);line-height:1.7;margin-bottom:20px;
+}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{
+  width:36px;height:36px;border-radius:50%;background:var(--azure-xlight);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:12px;font-weight:600;color:var(--azure);
+}
+.testi-name{font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
+.testi-role{font-size:11.5px;color:var(--ink-60)}
 
-  /* ============ COMPARISON ============ */
-  .comparison {
-    padding: 80px 40px;
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-  .comparison-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 48px;
-  }
-  .comp-card {
-    padding: 36px;
-    border-radius: 14px;
-    position: relative;
-  }
-  .comp-card.theirs {
-    background: var(--grey-50);
-    border: 1px solid var(--grey-200);
-  }
-  .comp-card.ours {
-    background: linear-gradient(135deg, #1a2744 0%, #2a3a5c 100%);
-    color: white;
-  }
-  .comp-card .comp-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .comp-card.theirs .comp-label { color: var(--grey-400); }
-  .comp-card.ours .comp-label { color: var(--orange); }
-  .comp-card h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-  .comp-card.theirs h3 { color: var(--grey-800); }
-  .comp-list {
-    list-style: none;
-  }
-  .comp-list li {
-    padding: 10px 0;
-    font-size: 14px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    line-height: 1.5;
-  }
-  .comp-list li .icon-x { color: #d44; font-weight: 700; flex-shrink: 0; }
-  .comp-list li .icon-check { color: #4ade80; font-weight: 700; flex-shrink: 0; }
-  .comp-card.theirs .comp-list li { color: var(--grey-600); border-bottom: 1px solid var(--grey-100); }
-  .comp-card.ours .comp-list li { color: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(255,255,255,0.08); }
+/* ===================== CTA BAND ===================== */
+.cta-band{background:var(--ink);padding:80px 0;position:relative;overflow:hidden}
+.cta-band::before{
+  content:'';position:absolute;top:-120px;right:-120px;
+  width:480px;height:480px;border-radius:50%;
+  background:rgba(26,95,142,0.12);pointer-events:none;
+}
+.cta-band::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;
+  width:360px;height:360px;border-radius:50%;
+  background:rgba(184,137,42,0.07);pointer-events:none;
+}
+.cta-inner{position:relative;z-index:1;text-align:center;max-width:700px;margin:0 auto}
+.cta-label{
+  display:inline-block;font-size:11px;font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4.5vw,56px);font-weight:600;
+  color:var(--white);line-height:1.08;margin-bottom:16px;letter-spacing:-0.01em;
+}
+.cta-body{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:36px}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn-white{
+  font-size:14px;font-weight:600;
+  background:var(--white);color:var(--azure);
+  padding:14px 28px;border-radius:var(--r);
+  transition:all .2s;display:inline-flex;align-items:center;gap:7px;
+}
+.btn-white:hover{background:#f0f7ff;transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,255,255,0.15)}
+.btn-white svg{width:14px;height:14px;transition:transform .2s}
+.btn-white:hover svg{transform:translateX(3px)}
+.btn-outline-white{
+  font-size:14px;font-weight:500;color:rgba(255,255,255,0.8);
+  padding:13px 24px;border-radius:var(--r);
+  border:1px solid rgba(255,255,255,0.25);transition:all .2s;
+}
+.btn-outline-white:hover{border-color:rgba(255,255,255,0.5);color:#fff}
+.cta-flags{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin-top:32px;padding-top:28px;
+  border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;
+}
+.flag-item{font-size:12px;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:5px}
 
-  /* ============ REVIEWS ============ */
-  .reviews {
-    background: var(--cream);
-    padding: 80px 40px;
-  }
-  .reviews .inner {
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-  .reviews-header {
-    text-align: center;
-    margin-bottom: 12px;
-  }
-  .trustpilot-stars {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    margin-bottom: 8px;
-  }
-  .trustpilot-stars .star { color: var(--star); font-size: 22px; }
-  .trustpilot-rating {
-    font-size: 14px;
-    color: var(--grey-400);
-    margin-bottom: 40px;
-    text-align: center;
-  }
-  .trustpilot-rating a { color: var(--green); text-decoration: none; font-weight: 600; }
-  .reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .review-card {
-    background: white;
-    padding: 28px;
-    border-radius: 12px;
-    border: 1px solid var(--grey-100);
-  }
-  .review-stars {
-    color: var(--star);
-    font-size: 16px;
-    margin-bottom: 14px;
-    letter-spacing: 2px;
-  }
-  .review-card p {
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--grey-600);
-    margin-bottom: 16px;
-    font-style: italic;
-  }
-  .review-author {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--navy);
-  }
-  .review-verified {
-    font-size: 12px;
-    color: var(--grey-400);
-    font-weight: 400;
-  }
+/* ===================== FORM SECTION ===================== */
+.form-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+.form-info .eyebrow{margin-bottom:14px}
+.form-info .section-title{margin-bottom:16px}
+.form-info p{font-size:14.5px;color:var(--ink-60);line-height:1.8;margin-bottom:28px}
+.contact-list{display:flex;flex-direction:column;gap:12px}
+.contact-row{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--ink-60)}
+.contact-row svg{width:17px;height:17px;color:var(--azure);flex-shrink:0}
+.contact-row a{color:var(--azure);font-weight:500}
+.contact-row a:hover{text-decoration:underline}
+.enquiry-card{
+  background:var(--white);border-radius:12px;
+  padding:40px 36px;border:1px solid var(--border);
+  box-shadow:0 4px 32px rgba(12,27,43,0.06);
+}
+.form-card-title{font-size:19px;font-weight:600;color:var(--ink);margin-bottom:26px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.fg:last-of-type{margin-bottom:22px}
+label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink)}
+input,select,textarea{
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);
+  background:var(--cream);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:11px 14px;width:100%;outline:none;
+  transition:border-color .2s,background .2s;-webkit-appearance:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--azure);background:var(--white);
+  box-shadow:0 0 0 3px rgba(26,95,142,0.1);
+}
+input::placeholder,textarea::placeholder{color:var(--ink-30);font-size:13.5px}
+textarea{resize:vertical;min-height:106px}
+select{
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%230C1B2B' stroke-width='1.5' stroke-opacity='.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;
+}
+.form-submit .btn-primary{width:100%;justify-content:center;padding:15px;font-size:14.5px}
 
-  /* ============ VIDEO ============ */
-  .video-section {
-    padding: 80px 40px;
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-  .video-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-  .video-embed {
-    width: 100%;
-    aspect-ratio: 16/9;
-    background: var(--grey-800);
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-  }
-  .video-embed .play-btn {
-    width: 72px;
-    height: 72px;
-    background: var(--orange);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 28px;
-    box-shadow: 0 4px 20px rgba(232,117,42,0.4);
-    transition: transform 0.2s;
-  }
-  .video-embed:hover .play-btn { transform: scale(1.08); }
-  .video-embed .label {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    background: rgba(0,0,0,0.7);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 500;
-  }
-  .video-text h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    color: var(--navy);
-    margin-bottom: 16px;
-    line-height: 1.25;
-  }
-  .video-text p {
-    font-size: 16px;
-    color: var(--grey-600);
-    line-height: 1.65;
-    margin-bottom: 24px;
-  }
-  .video-text .stat-row {
-    display: flex;
-    gap: 32px;
-  }
-  .video-text .stat {
-    text-align: left;
-  }
-  .video-text .stat .number {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .video-text .stat .label {
-    font-size: 13px;
-    color: var(--grey-400);
-  }
+/* ===================== FOOTER ===================== */
+.site-footer{background:#080f18;padding:64px 0 0}
+.footer-grid{
+  display:grid;grid-template-columns:1.7fr 1fr 1fr 1.5fr;
+  gap:40px;padding-bottom:52px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.footer-brand .logo-name{color:var(--white);font-size:24px;margin-bottom:3px}
+.footer-brand .logo-sub{color:rgba(255,255,255,0.35)}
+.footer-desc{
+  font-size:13.5px;color:rgba(255,255,255,0.42);
+  line-height:1.7;margin-top:14px;max-width:270px;
+}
+.footer-est{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--gold);margin-top:20px;
+}
+.footer-col-title{
+  font-size:11px;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:18px;
+}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13.5px;color:rgba(255,255,255,0.42);transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,0.85)}
+.footer-offices{display:flex;flex-direction:column;gap:16px}
+.office-block{font-size:12.5px;color:rgba(255,255,255,0.42);line-height:1.6}
+.office-block strong{
+  display:block;font-size:11px;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.7);margin-bottom:2px;
+}
+.footer-bottom{
+  padding:18px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25)}
+.footer-socials{display:flex;gap:8px}
+.social-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.social-btn:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.05)}
+.social-btn svg{width:13px;height:13px;color:rgba(255,255,255,0.42)}
 
-  /* ============ GUARANTEE ============ */
-  .guarantee {
-    background: var(--navy);
-    padding: 60px 40px;
-    text-align: center;
-    color: white;
-  }
-  .guarantee .inner {
-    max-width: 700px;
-    margin: 0 auto;
-  }
-  .guarantee .shield { font-size: 48px; margin-bottom: 16px; }
-  .guarantee h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    margin-bottom: 14px;
-  }
-  .guarantee p {
-    font-size: 16px;
-    color: rgba(255,255,255,0.7);
-    line-height: 1.65;
-    margin-bottom: 24px;
-  }
-  .guarantee a {
-    color: var(--orange);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .guarantee a:hover { text-decoration: underline; }
+/* ===================== SECTIONS ===================== */
+.section{padding:96px 0}
+.section-cream{background:var(--cream)}
 
-  /* ============ FINAL CTA ============ */
-  .final-cta {
-    padding: 80px 40px;
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-  .final-cta h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 36px;
-    color: var(--navy);
-    margin-bottom: 14px;
-  }
-  .final-cta p {
-    font-size: 16px;
-    color: var(--grey-600);
-    margin-bottom: 28px;
-    line-height: 1.6;
-  }
+/* ===================== REVEAL ===================== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
 
-  /* ============ FOOTER ============ */
-  .footer {
-    background: var(--grey-50);
-    border-top: 1px solid var(--grey-100);
-    padding: 60px 40px 30px;
-  }
-  .footer-grid {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 40px;
-  }
-  .footer-brand .footer-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 22px;
-    color: var(--navy);
-    margin-bottom: 12px;
-  }
-  .footer-brand .footer-logo .strip { color: var(--orange); }
-  .footer-brand p {
-    font-size: 13px;
-    color: var(--grey-400);
-    line-height: 1.6;
-    max-width: 280px;
-  }
-  .footer-col h4 {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
-  }
-  .footer-col a {
-    display: block;
-    font-size: 13px;
-    color: var(--grey-600);
-    text-decoration: none;
-    padding: 4px 0;
-    transition: color 0.2s;
-  }
-  .footer-col a:hover { color: var(--navy); }
-  .footer-bottom {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding-top: 24px;
-    border-top: 1px solid var(--grey-200);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: var(--grey-400);
-  }
-  .payment-icons { display: flex; gap: 8px; }
-  .payment-icons span {
-    background: white;
-    border: 1px solid var(--grey-200);
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--grey-600);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 900px) {
-    .hero { flex-direction: column; padding: 40px 24px 50px; gap: 40px; text-align: center; }
-    .hero h1 { font-size: 36px; }
-    .hero-cta { justify-content: center; }
-    .hero-image .product-img { width: 340px; height: 300px; margin: 0 auto; }
-    .product-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
-    .steps-grid { grid-template-columns: repeat(2, 1fr); }
-    .steps-grid::before { display: none; }
-    .comparison-grid { grid-template-columns: 1fr; }
-    .reviews-grid { grid-template-columns: 1fr; }
-    .video-container { grid-template-columns: 1fr; gap: 32px; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .trust-bar { gap: 24px; }
-    nav { display: none; }
-  }
-
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 30px; }
-    .section-title { font-size: 28px; }
-    .steps-grid { grid-template-columns: 1fr 1fr; }
-    .trust-bar { flex-direction: column; align-items: center; gap: 16px; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; gap: 12px; }
-    .video-text .stat-row { gap: 20px; }
-  }
-
-  /* ============ ANIMATIONS ============ */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero-content { animation: fadeUp 0.6s ease-out; }
-  .hero-image { animation: fadeUp 0.6s ease-out 0.15s both; }
-  .trust-item { animation: fadeUp 0.4s ease-out both; }
-  .trust-item:nth-child(1) { animation-delay: 0.3s; }
-  .trust-item:nth-child(2) { animation-delay: 0.4s; }
-  .trust-item:nth-child(3) { animation-delay: 0.5s; }
-  .trust-item:nth-child(4) { animation-delay: 0.6s; }
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1100px){
+  .hero-tagline{font-size:52px}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .why-layout{grid-template-columns:1fr}
+  .why-sticky{position:static}
+  .process-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+  .process-grid::before{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:52px 32px 64px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-accent{display:none}
+  .form-layout{grid-template-columns:1fr;gap:40px}
+  .form-row-2{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .container{padding:0 20px}
+  .header-inner{padding:14px 20px}
+  .topbar-left{gap:10px}
+  .topbar-item:nth-child(3){display:none}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .industries-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-metrics{gap:16px}
+  .metric+.metric{padding-left:16px}
+  .section{padding:64px 0}
+  .enquiry-card{padding:24px 20px}
+}
+@media(max-width:480px){
+  .industries-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .cta-actions{flex-direction:column;align-items:center}
+  .hero-left{padding:40px 20px 52px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms !important}
+}
 </style>
 </head>
 <body>
 
-<!-- ANNOUNCEMENT BAR -->
-<div class="announcement">
-  <span>FREE SHIPPING</span> on all orders over $50 &nbsp;Â·&nbsp; 100% Satisfaction Guarantee &nbsp;Â·&nbsp; â­ Rated 4.6/5 on Trustpilot
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-item">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l6 5 6-5"/><rect x="1" y="3" width="14" height="10" rx="1.5"/></svg>
+          <a href="mailto:info@cottonhaven.com">info@cottonhaven.com</a>
+        </span>
+        <span class="topbar-sep"></span>
+        <span class="topbar-item">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5A1.5 1.5 0 013.5 2h1.2a.5.5 0 01.48.36l.8 2.8a.5.5 0 01-.14.52l-1.1 1a8 8 0 004.58 4.58l1-.1a.5.5 0 01.52.14l2.8.8a.5.5 0 01.36.48v1.2A1.5 1.5 0 0112.5 14C6.7 14 2 9.3 2 3.5z"/></svg>
+          <a href="tel:1300171709">1300 171 709 (AU)</a>
+        </span>
+        <span class="topbar-sep"></span>
+        <span class="topbar-item">Mon–Fri 09:00–18:00 IST</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-item">🇦🇺 Australian Owned &nbsp;·&nbsp; 🏭 India &amp; Bangladesh Facilities</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- HEADER -->
-<header class="header">
-  <a href="/" class="logo-text">
-    <div>
-      <span class="wallwik">Wallwik</span>
-      <span><span class="simple">Simple</span><span class="strip">Strip</span></span>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="Cotton Haven Australia home">
+      <span class="logo-name">Cotton Haven</span>
+      <span class="logo-sub">Australia</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#industries" class="nav-link">Our Range</a>
+      <a href="#" class="nav-link">Fabrics</a>
+      <a href="#enquiry" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-right">
+      <a href="#enquiry" class="btn-cta">
+        Request a Quote
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
     </div>
-  </a>
-  <nav>
-    <a href="/" class="active">Home</a>
-    <a href="/pages/how-to-remove-wallpaper">How It Works</a>
-    <a href="/pages/benefits">Benefits</a>
-    <a href="/collections/wallpaper-removal-products">Products</a>
-    <a href="/collections/professional-products">Contractors</a>
-  </nav>
-  <div class="header-actions">
-    <a href="/account">Log in</a>
-    <button class="cart-btn" aria-label="Cart">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-badge">0</span>
-    </button>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="stars">â˜…â˜…â˜…â˜…â˜…</span> Rated 4.6/5 on Trustpilot
-    </div>
-    <h1>Remove wallpaper in hours, <em>not days.</em></h1>
-    <p>SimpleStrip's HydroSheets lock solution against your walls â€” dissolving paste so wallpaper peels off in clean sheets. No steam damage. No toxic chemicals. No all-weekend scraping.</p>
-    <div class="hero-cta">
-      <a href="/products/small-project-wallpaper-removal-kit" class="btn-primary">Shop Kits â†’</a>
-      <a href="https://www.youtube.com/watch?v=5y36qwfYF8s" class="btn-secondary">â–¶ Watch It Work</a>
-    </div>
-  </div>
-  <div class="hero-image">
-    <div class="product-img">
-      <img src="https://www.simplestrip.com/cdn/shop/products/SimpleStripSmallProjectKit_1400x.png?v=1681495314" alt="SimpleStrip Small Project Wallpaper Removal Kit">
-      <div class="hero-float-badge">
-        <span class="check">âœ“</span> Free shipping over $50
+<section class="hero" aria-label="Homepage hero">
+  <div class="hero-grid container" style="padding:0 32px;max-width:1200px;width:100%">
+
+    <div class="hero-left">
+      <span class="eyebrow reveal">Australian-Owned · 30+ Years Manufacturing</span>
+      <h1 class="hero-tagline reveal rd1">
+        Uniform Manufacturing<br><em>Without Limits</em>
+      </h1>
+      <p class="hero-sub reveal rd2">Designed. Manufactured. Delivered.</p>
+      <p class="hero-body reveal rd2">
+        Cotton Haven Australia is the international division of Cotton Haven Apparels — a trusted apparel manufacturer with over 30 years of experience. We supply premium corporate, healthcare, school, hospitality, and workwear to businesses across Australia, New Zealand, UK, USA and Europe.
+      </p>
+      <div class="hero-actions reveal rd3">
+        <a href="#enquiry" class="btn-primary">
+          Request a Quote
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#industries" class="btn-secondary">Explore Our Range</a>
+      </div>
+
+      <div class="hero-metrics reveal rd3">
+        <div class="metric">
+          <div class="metric-num">30<span>+</span></div>
+          <div class="metric-label">Years Experience</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">8</div>
+          <div class="metric-label">Product Categories</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">5</div>
+          <div class="metric-label">Global Markets</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">1<span>pc</span></div>
+          <div class="metric-label">Min. Order Qty</div>
+        </div>
       </div>
     </div>
+
+    <div class="hero-right">
+      <div class="hero-right-inner" style="padding:0;background:none;">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=85&fit=crop&auto=format" alt="Professional in business attire" style="width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;inset:0;border-radius:inherit;">
+      </div>
+      <div class="hero-badge">
+        <div class="badge-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <div class="badge-info-title">Factory Direct Supply</div>
+          <div class="badge-info-sub">Competitive pricing, no middlemen</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-item">
-    <div class="icon green">ðŸšš</div>
-    Free shipping over $50
-  </div>
-  <div class="trust-item">
-    <div class="icon blue">ðŸ›¡ï¸</div>
-    100% money-back guarantee
-  </div>
-  <div class="trust-item">
-    <div class="icon orange">ðŸŒ±</div>
-    Non-toxic &amp; biodegradable
-  </div>
-  <div class="trust-item">
-    <div class="icon green">ðŸ‘¥</div>
-    1M+ satisfied customers
+<!-- MARKET STRIP -->
+<div class="market-strip">
+  <div class="market-inner">
+    <span class="market-item">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11V6l6-4 6 4v5a1 1 0 01-1 1H3a1 1 0 01-1-1z"/></svg>
+      Trusted Manufacturing Partner Worldwide
+    </span>
+    <span class="market-sep">·</span>
+    <span class="market-item">🇦🇺 Australia</span>
+    <span class="market-sep">·</span>
+    <span class="market-item">🇳🇿 New Zealand</span>
+    <span class="market-sep">·</span>
+    <span class="market-item">🇬🇧 United Kingdom</span>
+    <span class="market-sep">·</span>
+    <span class="market-item">🇺🇸 USA &amp; Warehouse</span>
+    <span class="market-sep">·</span>
+    <span class="market-item">🇪🇺 Europe</span>
   </div>
 </div>
 
-<!-- PRODUCTS -->
-<section class="products">
-  <div class="section-label">Choose Your Kit</div>
-  <h2 class="section-title">Everything You Need in One Box</h2>
-  <p class="section-subtitle">Each kit includes HydroSheets, Power Solution, scoring tool, pressure sprayer, and a free skimmer. Just add warm water.</p>
-
-  <div class="product-grid">
-
-    <!-- Small Kit -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="https://www.simplestrip.com/cdn/shop/products/SimpleStripSmallProjectKit_1400x.png?v=1681495314" alt="Small Project Kit">
-      </div>
-      <h3>Small Project Kit</h3>
-      <div class="coverage">Up to 1,000 sq ft Â· 2 rooms</div>
-      <ul class="features">
-        <li>6 HydroSheets (reusable 50x)</li>
-        <li>1 bottle Power Solution (8 gallons)</li>
-        <li>Scoring tool + pressure sprayer</li>
-        <li>FREE skimmer tool included</li>
-      </ul>
-      <div class="product-price">
-        <span class="amount">$54.95</span>
-        <span class="per-room">~$27/room</span>
-      </div>
-      <a href="/products/small-project-wallpaper-removal-kit" class="add-btn secondary">View Kit</a>
-      <div class="shipping-note">âœ“ Free shipping</div>
-    </div>
-
-    <!-- Large Kit -->
-    <div class="product-card featured">
-      <div class="product-badge">MOST POPULAR</div>
-      <div class="product-image">
-        <img src="https://www.simplestrip.com/cdn/shop/products/LargeWallpaperRemovalKit_1400x.png?v=1681567866" alt="Large Project Kit">
-      </div>
-      <h3>Large Project Kit</h3>
-      <div class="coverage">Up to 2,000 sq ft Â· 4 rooms</div>
-      <ul class="features">
-        <li>12 HydroSheets (reusable 50x)</li>
-        <li>2 bottles Power Solution (16 gallons)</li>
-        <li>Scoring tool + pressure sprayer</li>
-        <li>FREE skimmer tool included</li>
-        <li><strong>Save $26.94 vs buying separately</strong></li>
-      </ul>
-      <div class="product-price">
-        <span class="amount">$79.95</span>
-        <span class="per-room">~$20/room</span>
-      </div>
-      <a href="/products/large-project-wallpaper-removal-kit" class="add-btn primary">View Kit</a>
-      <div class="shipping-note">âœ“ Free shipping</div>
-    </div>
-
-    <!-- Professional Kit -->
-    <div class="product-card">
-      <div class="product-image">
-        <div class="placeholder">PRO KIT</div>
-      </div>
-      <h3>Professional Kit</h3>
-      <div class="coverage">Up to 4,000 sq ft Â· 8+ rooms</div>
-      <ul class="features">
-        <li>24 HydroSheets (reusable 50x)</li>
-        <li>4 bottles Power Solution (32 gallons)</li>
-        <li>Scoring tool + pressure sprayer</li>
-        <li>FREE skimmer tool included</li>
-        <li><strong>Best value for contractors</strong></li>
-      </ul>
-      <div class="product-price">
-        <span class="amount">$94.95</span>
-        <span class="per-room">~$12/room</span>
-      </div>
-      <a href="/products/professional-wallpaper-removal-kit" class="add-btn secondary">View Kit</a>
-      <div class="shipping-note">âœ“ Free shipping</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="how-it-works">
-  <div class="inner">
-    <div class="section-label">How It Works</div>
-    <h2 class="section-title">Three Steps. That's It.</h2>
-    <p class="section-subtitle">No experience needed. Most customers finish a room in 2-3 hours.</p>
-
-    <div class="steps-grid" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="step">
-        <div class="step-number">1</div>
-        <h4>Score</h4>
-        <p>Run the scoring tool across your wallpaper to create tiny perforations so the solution can reach the paste</p>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <h4>Soak</h4>
-        <p>Mix Power Solution with warm water, soak the HydroSheets, and press them against the wall to lock in moisture</p>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <h4>Strip</h4>
-        <p>After 15-20 minutes, peel the wallpaper away in large, clean sheets â€” no scraping needed</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARISON -->
-<section class="comparison">
-  <div class="section-label">Why SimpleStrip</div>
-  <h2 class="section-title">The Old Way vs The Easy Way</h2>
-
-  <div class="comparison-grid">
-    <div class="comp-card theirs">
-      <div class="comp-label">Traditional Methods</div>
-      <h3>Steamers, scrapers &amp; spray bottles</h3>
-      <ul class="comp-list">
-        <li><span class="icon-x">âœ•</span> Solution runs down the wall before it works</li>
-        <li><span class="icon-x">âœ•</span> Steam damages drywall and cracks plaster</li>
-        <li><span class="icon-x">âœ•</span> Hours of scraping tiny, stubborn scraps</li>
-        <li><span class="icon-x">âœ•</span> Toxic chemical fumes in your home</li>
-        <li><span class="icon-x">âœ•</span> A full weekend per room</li>
-      </ul>
-    </div>
-    <div class="comp-card ours">
-      <div class="comp-label">SimpleStrip</div>
-      <h3>HydroSheets lock solution where it works</h3>
-      <ul class="comp-list">
-        <li><span class="icon-check">âœ“</span> Sheets hold moisture against the wall for sustained penetration</li>
-        <li><span class="icon-check">âœ“</span> No steam â€” safe for drywall and plaster</li>
-        <li><span class="icon-check">âœ“</span> Wallpaper peels off in large, clean sheets</li>
-        <li><span class="icon-check">âœ“</span> Non-toxic, biodegradable formula</li>
-        <li><span class="icon-check">âœ“</span> 2-3 hours per room</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="reviews">
-  <div class="inner">
-    <div class="section-label">Customer Reviews</div>
-    <h2 class="section-title" style="margin-bottom: 8px;">What Our Customers Say</h2>
-    <div class="trustpilot-stars">
-      <span class="star">â˜…</span><span class="star">â˜…</span><span class="star">â˜…</span><span class="star">â˜…</span><span class="star">â˜…</span>
-    </div>
-    <div class="trustpilot-rating">Rated <strong>4.6 out of 5</strong> on <a href="https://www.trustpilot.com/review/simplestrip.com" target="_blank">Trustpilot</a></div>
-
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-        <p>"It took me 3 days to take off the wallpaper in one room using a steamer and it took me a few hours to take the wallpaper off in one whole room using Simple Strip. Highly recommended."</p>
-        <div class="review-author">Storm <span class="review-verified">Â· Verified buyer</span></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-        <p>"This system was sooooo much easier than any we have used! The cloth allows the soaking agent to truly soak in and you just peel it off!"</p>
-        <div class="review-author">Grace <span class="review-verified">Â· Verified buyer</span></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-        <p>"I was a bit skeptical of having the paper 'fall' off the walls as shown in the video â€” this product is amazing, it worked EXACTLY as described!"</p>
-        <div class="review-author">C. Bosco <span class="review-verified">Â· Verified buyer</span></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-        <p>"This brilliant piece of kit helped my husband and I strip our rather big hall, stairs and landing of woodchip in a day. Left the walls intact too!"</p>
-        <div class="review-author">Mrs B <span class="review-verified">Â· Verified buyer</span></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-        <p>"Having removed wallpaper before, I did not realize it could be this easy! My paper has been up for 35 years and I figured it would never come off."</p>
-        <div class="review-author">Sherry L <span class="review-verified">Â· Verified buyer</span></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-        <p>"It's truly a miracle product! The sheets that you use to get the Simple Strip on the wall is pure genius. Don't hesitate for a second."</p>
-        <div class="review-author">Valerie F <span class="review-verified">Â· Verified buyer</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEO -->
-<section class="video-section">
-  <div class="video-container">
-    <a href="https://www.youtube.com/watch?v=5y36qwfYF8s" class="video-embed" target="_blank">
-      <div class="play-btn">â–¶</div>
-      <div class="label">ðŸ“º Featured on the DIY Network</div>
-    </a>
-    <div class="video-text">
-      <h2>See SimpleStrip in action on the DIY Network</h2>
-      <p>Watch how SimpleStrip removes wallpaper in minutes â€” no steam, no scraping, no damage. Featured on national television as the easiest wallpaper removal system available.</p>
-      <div class="stat-row">
-        <div class="stat">
-          <div class="number">3x</div>
-          <div class="label">Faster than steam</div>
+<!-- ABOUT -->
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img" style="background:none;padding:0;">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85&fit=crop&auto=format" alt="Garment manufacturing facility" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
         </div>
-        <div class="stat">
-          <div class="number">1M+</div>
-          <div class="label">Customers served</div>
+        <div class="about-accent">
+          <div class="accent-num">Est.</div>
+          <div class="accent-num" style="font-size:48px">1994</div>
+          <div class="accent-label">Years of manufacturing heritage</div>
         </div>
-        <div class="stat">
-          <div class="number">0</div>
-          <div class="label">Toxic chemicals</div>
+      </div>
+      <div class="about-content">
+        <span class="eyebrow reveal">About Cotton Haven Australia</span>
+        <h2 class="about-title reveal rd1" id="about-heading">An End-to-End<br>Uniform Supply Partner</h2>
+        <p class="about-lead reveal rd2">Australian-owned and operated, Cotton Haven Australia is the international division of Cotton Haven Apparels — a trusted apparel manufacturer from India with over 30 years of industry experience.</p>
+        <p class="about-body reveal rd2">Through our state-of-the-art manufacturing facilities in India and Bangladesh, we supply premium-quality woven and knit uniforms to customers across Australia, New Zealand, the UK, USA and Europe. We combine Australian business standards with world-class manufacturing to deliver high-quality apparel, competitive pricing, and exceptional customer service.</p>
+        <div style="margin-top:28px" class="reveal rd3">
+          <a href="#" class="btn-primary">
+            Learn More About Us
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+        <div class="about-stats reveal rd3">
+          <div class="astat">
+            <div class="astat-num">30+</div>
+            <div class="astat-label">Years Experience</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">8</div>
+            <div class="astat-label">Uniform Categories</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">5+</div>
+            <div class="astat-label">Global Markets</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">USA</div>
+            <div class="astat-label">Warehouse Facility</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GUARANTEE -->
-<section class="guarantee">
-  <div class="inner">
-    <div class="shield">ðŸ›¡ï¸</div>
-    <h2>100% Satisfaction Guarantee</h2>
-    <p>If SimpleStrip doesn't make your wallpaper removal easier, faster, and cleaner than any method you've tried before â€” we'll give you your money back. No questions asked.</p>
-    <a href="/pages/guarantee">Read Our Full Guarantee â†’</a>
+<!-- INDUSTRIES -->
+<section class="section section-cream" id="industries" aria-labelledby="industries-heading">
+  <div class="container">
+    <div class="industries-header reveal">
+      <span class="eyebrow">Industries We Serve</span>
+      <h2 class="section-title" id="industries-heading">Premium Uniforms Across Every Sector</h2>
+      <p class="section-sub">From corporate boardrooms to hospital wards — uniforms that represent your brand with confidence.</p>
+    </div>
+    <div class="industries-grid">
+
+      <article class="ind-card reveal rd1">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80&fit=crop&auto=format" alt="Corporate uniforms" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Corporate Uniforms</div>
+          <div class="ind-desc">Jackets, blazers, trousers, shirts and full corporate dress solutions for international businesses.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd2">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80&fit=crop&auto=format" alt="Healthcare uniforms and scrubs" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Healthcare Uniforms</div>
+          <div class="ind-desc">Antimicrobial scrubs, tunics, lab coats and surgical wear built for clinical environments.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd3">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80&fit=crop&auto=format" alt="School uniforms" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">School Uniforms</div>
+          <div class="ind-desc">Durable blazers, trousers, shirts, polos and sportswear for school outfitters worldwide.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd4">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&fit=crop&auto=format" alt="Hospitality staff uniforms" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Hospitality Uniforms</div>
+          <div class="ind-desc">Front-of-house and kitchen uniforms for hotels, restaurants and resorts worldwide.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd1">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&fit=crop&auto=format" alt="Industrial workwear" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Industrial &amp; Workwear</div>
+          <div class="ind-desc">Hi-vis, coveralls, combat wear and heavy-duty garments to international safety standards.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd2">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80&fit=crop&auto=format" alt="Sports and teamwear" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Sportswear &amp; Teamwear</div>
+          <div class="ind-desc">Performance sports and teamwear with custom branding, colours and embroidery options.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd3">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80&fit=crop&auto=format" alt="Promotional apparel" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Promotional Apparel</div>
+          <div class="ind-desc">Branded merchandise and promotional clothing manufactured to your exact specifications.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ind-card reveal rd4">
+        <div class="ind-img">
+          <img class="ind-img-bg" src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80&fit=crop&auto=format" alt="Private label clothing" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="ind-body">
+          <div class="ind-name">Private Label Clothing</div>
+          <div class="ind-desc">Full private label manufacturing with custom design, branding, labels and packaging solutions.</div>
+          <a href="#" class="ind-link">View Range <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final-cta">
-  <h2>Ready to stop scraping?</h2>
-  <p>Join over 1 million customers who've discovered the easy way to remove wallpaper. Free shipping on all kits.</p>
-  <a href="/collections/wallpaper-removal-products" class="btn-primary">Shop All Kits â†’</a>
+<!-- WHY CHOOSE US -->
+<section class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="why-layout">
+      <div class="why-sticky">
+        <span class="eyebrow reveal">Why Buyers Choose Us</span>
+        <h2 class="why-title reveal rd1" id="why-heading">The Manufacturing Advantages That Matter</h2>
+        <p class="why-intro reveal rd2">Every advantage listed is built into how we work — not a sales promise. These are the real reasons our clients keep coming back.</p>
+        <a href="#enquiry" class="btn-primary reveal rd3">
+          Start an Enquiry
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><span class="why-text">30+ Years of Manufacturing Experience</span></div>
+        <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><span class="why-text">Compliance-Focused Manufacturing Facilities</span></div>
+        <div class="why-item reveal"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg></div><span class="why-text">Australian-Owned International Operations</span></div>
+        <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><span class="why-text">Manufacturing in India and Bangladesh</span></div>
+        <div class="why-item reveal"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8l-6.1 3.2 1.2-6.8L2 9.3l6.9-1L12 2z"/></svg></div><span class="why-text">Premium Quality Assurance Systems</span></div>
+        <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><span class="why-text">Competitive Factory-Direct Pricing with Warehouse Delivery</span></div>
+        <div class="why-item reveal"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/></svg></div><span class="why-text">Low Minimum Order Quantities — From 1 Piece</span></div>
+        <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M7 3v6M17 3v6"/></svg></div><span class="why-text">Stock Fabric Programs and Top-Up Order Support</span></div>
+        <div class="why-item reveal"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10v10H7z"/><path d="M7 7L3 3m14 4l4-4M7 17l-4 4m14-4l4 4"/></svg></div><span class="why-text">Custom Design, Embroidery &amp; Branding</span></div>
+        <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="why-text">Global Shipping and Warehousing Support</span></div>
+        <div class="why-item reveal"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/></svg></div><span class="why-text">USA Warehouse Facility — Faster North American Delivery</span></div>
+        <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><span class="why-text">Reliable Repeat Order Programs</span></div>
+        <div class="why-featured reveal">
+          <div class="why-icon" style="background:rgba(26,95,142,0.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 12l3 3 7-7"/></svg></div>
+          <span class="why-text">End-to-End Supply Chain Management — Product Development to Direct Warehouse Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BLOCKS -->
+<section class="section section-cream" aria-labelledby="features-heading">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto 48px" class="reveal">
+      <span class="eyebrow">Our Commitment</span>
+      <h2 class="section-title" id="features-heading" style="margin-top:12px">More Than a Supplier.<br>Your Manufacturing Partner.</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8l-6.1 3.2 1.2-6.8L2 9.3l6.9-1L12 2z"/></svg></div>
+        <div class="feat-title">Quality Promise</div>
+        <p class="feat-body">Every garment manufactured using carefully selected fabrics, experienced production teams, and multiple inspection stages — ensuring consistency, durability, and professional presentation on every order.</p>
+      </div>
+      <div class="feat-card reveal rd2">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8 12h8M12 8v8"/></svg></div>
+        <div class="feat-title">Flexible Order Quantities</div>
+        <p class="feat-body">From 1 piece to bulk production — we provide flexible solutions tailored to your business. Whether a single custom garment, a small startup order, or a large-volume production program.</p>
+      </div>
+      <div class="feat-card reveal rd4">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M8 12h8M8 7h8M8 17h4"/></svg></div>
+        <div class="feat-title">Stock Fabric Program</div>
+        <p class="feat-body">For regular customers, we offer stock fabric programs supporting ongoing top-up orders — maintaining fabric consistency, colour matching, reduced lead times, and improved supply continuity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" aria-labelledby="process-heading">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto" class="reveal">
+      <span class="eyebrow">Global Supply Solutions</span>
+      <h2 class="section-title" id="process-heading" style="margin-top:12px">We Manage the Complete Process</h2>
+      <p class="section-sub">From your first enquiry to delivery at your warehouse — every step managed and accountable.</p>
+    </div>
+    <div class="process-grid">
+      <div class="proc-step reveal"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="proc-title">Product Development</div><div class="proc-desc">Design brief &amp; specifications</div></div>
+      <div class="proc-step reveal rd1"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="proc-title">Sampling</div><div class="proc-desc">7–14 day turnaround</div></div>
+      <div class="proc-step reveal rd2"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="proc-title">Manufacturing</div><div class="proc-desc">In-house production</div></div>
+      <div class="proc-step reveal rd3"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div class="proc-title">Quality Control</div><div class="proc-desc">Accredited on-site lab</div></div>
+      <div class="proc-step reveal rd4"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/></svg></div><div class="proc-title">Shipping &amp; Logistics</div><div class="proc-desc">International freight managed</div></div>
+      <div class="proc-step reveal rd1"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg></div><div class="proc-title">Warehousing</div><div class="proc-desc">AU, USA &amp; India</div></div>
+      <div class="proc-step reveal rd2"><div class="proc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="proc-title">Direct Delivery</div><div class="proc-desc">To your warehouse</div></div>
+    </div>
+    <div class="process-footer reveal">
+      <p class="proc-note">Our global network supplies customers throughout Australia, New Zealand, the United Kingdom, the United States, Europe, and other international markets.</p>
+      <a href="#enquiry" class="btn-primary">
+        Start Your Order
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-cream" aria-labelledby="testi-heading">
+  <div class="container">
+    <div style="text-align:center;max-width:520px;margin:0 auto" class="reveal">
+      <span class="eyebrow">Client Feedback</span>
+      <h2 class="section-title" id="testi-heading" style="margin-top:12px">What Our Wholesale Buyers Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal rd1">
+        <p class="testi-quote">"Cotton Haven has been our preferred uniform supplier across three hospitality properties. Consistent quality, reliable turnaround, and always willing to accommodate bespoke requirements."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PM</div>
+          <div>
+            <div class="testi-name">Procurement Manager</div>
+            <div class="testi-role">Hospitality Group, Australia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal rd2">
+        <p class="testi-quote">"We source school uniform blazers and trousers through Cotton Haven for our retail network. Fabric quality and finish consistently meet our clients' expectations at competitive wholesale pricing."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">UD</div>
+          <div>
+            <div class="testi-name">Uniform Distributor</div>
+            <div class="testi-role">United Kingdom</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal rd3">
+        <p class="testi-quote">"Their flexible minimum order policy allowed us to trial new uniform styles before scaling to bulk. That kind of manufacturer flexibility is genuinely rare at this production level."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CB</div>
+          <div>
+            <div class="testi-name">Corporate Uniform Buyer</div>
+            <div class="testi-role">United Arab Emirates</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="cta-label">Partner With Us</span>
+      <h2 class="cta-title" id="cta-heading">Manufacturing Confidence.<br>Delivering Quality.</h2>
+      <p class="cta-body">Partner with Cotton Haven Australia and experience the benefits of working with a trusted international apparel manufacturing and supply partner committed to quality, reliability, and long-term business success.</p>
+      <div class="cta-actions">
+        <a href="#enquiry" class="btn-white">
+          Request a Quote
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#" class="btn-outline-white">Download Capability Statement</a>
+      </div>
+      <div class="cta-flags">
+        <span class="flag-item">🇦🇺 Australia</span>
+        <span style="color:rgba(255,255,255,0.15)">·</span>
+        <span class="flag-item">🇳🇿 New Zealand</span>
+        <span style="color:rgba(255,255,255,0.15)">·</span>
+        <span class="flag-item">🇬🇧 United Kingdom</span>
+        <span style="color:rgba(255,255,255,0.15)">·</span>
+        <span class="flag-item">🇺🇸 USA</span>
+        <span style="color:rgba(255,255,255,0.15)">·</span>
+        <span class="flag-item">🇪🇺 Europe</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section class="section" id="enquiry" aria-labelledby="form-heading">
+  <div class="container">
+    <div class="form-layout">
+      <div class="form-info">
+        <span class="eyebrow reveal">Get In Touch</span>
+        <h2 class="section-title reveal rd1" id="form-heading" style="margin-top:12px">Ready to Source?<br>Let's Talk.</h2>
+        <p class="reveal rd2">Submit your enquiry and our team will respond within 24 hours. Whether you need a single sample or a large-volume production run — we are here to help.</p>
+        <div class="contact-list reveal rd2">
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:info@cottonhaven.com">info@cottonhaven.com</a></div>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>1300 171 709 (Australia)</span></div>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>+91 974 399 9551 (India / WhatsApp)</span></div>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>B/401 Anand Garden CHS, Mumbai 400068, India</span></div>
+        </div>
+      </div>
+
+      <div class="enquiry-card reveal rd2">
+        <div class="form-card-title">Send Us an Enquiry</div>
+        <div class="form-row-2">
+          <div class="fg"><label for="fn">Full Name *</label><input type="text" id="fn" placeholder="Your full name" required></div>
+          <div class="fg"><label for="em">Email Address *</label><input type="email" id="em" placeholder="your@email.com" required></div>
+        </div>
+        <div class="form-row-2">
+          <div class="fg"><label for="co">Company Name *</label><input type="text" id="co" placeholder="Your company" required></div>
+          <div class="fg"><label for="ph">Phone Number</label><input type="tel" id="ph" placeholder="+61 4xx xxx xxx"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="fg"><label for="ct">Country *</label><input type="text" id="ct" placeholder="Australia" required></div>
+          <div class="fg">
+            <label for="cat">Product Category *</label>
+            <select id="cat" required>
+              <option value="" disabled selected>Select category</option>
+              <option>Corporate Uniforms</option>
+              <option>Healthcare Uniforms</option>
+              <option>School Uniforms</option>
+              <option>Hospitality Uniforms</option>
+              <option>Industrial &amp; Workwear</option>
+              <option>Promotional Apparel</option>
+              <option>Sportswear &amp; Teamwear</option>
+              <option>Private Label Clothing</option>
+              <option>Fabrics</option>
+              <option>Other / Multiple</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label for="qty">Estimated Quantity / MOQ</label><input type="text" id="qty" placeholder="e.g. 500 units, bulk, not sure yet"></div>
+        <div class="fg"><label for="msg">Your Enquiry *</label><textarea id="msg" placeholder="Tell us about your uniform requirements, industries, timeframes and any specific details..." required></textarea></div>
+        <div class="form-submit">
+          <button type="submit" class="btn-primary">
+            Send Enquiry
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="footer-logo">Simple<span class="strip">Strip</span></div>
-      <p>The easiest way to remove wallpaper. Trusted by over 1 million customers worldwide since 2005.</p>
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-name">Cotton Haven</div>
+        <div class="logo-sub">Australia</div>
+        <p class="footer-desc">Australian-owned premium uniform manufacturer supplying corporate, healthcare, school, hospitality and workwear to wholesale buyers worldwide.</p>
+        <div class="footer-est">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#B8892A" stroke-width="1.5"/><path d="M6 3v3l2 1.5" stroke="#B8892A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Est. 1994
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Our Range</div>
+        <nav class="footer-links">
+          <a href="#">Corporate Uniforms</a>
+          <a href="#">Healthcare Uniforms</a>
+          <a href="#">School Uniforms</a>
+          <a href="#">Hospitality Uniforms</a>
+          <a href="#">Industrial &amp; Workwear</a>
+          <a href="#">Sportswear &amp; Teamwear</a>
+          <a href="#">Fabrics</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <nav class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Why Cotton Haven</a>
+          <a href="#">Manufacturing</a>
+          <a href="#">Quality Assurance</a>
+          <a href="#">Contact Us</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Our Offices</div>
+        <div class="footer-offices">
+          <div class="office-block"><strong>🇦🇺 Australia</strong>37 Dilaware Avenue, NSW 2747<br>Ph: 1300 171 709</div>
+          <div class="office-block"><strong>🇮🇳 India</strong>B/401 Anand Garden CHS, Dahisar West, Mumbai 400068<br>Ph: +91 22 2890 6777</div>
+          <div class="office-block"><strong>🇺🇸 USA</strong>2 Janine Pl Suite-A, New Brunswick NJ 08901<br>Ph: +1 609 903 7200</div>
+          <div class="office-block"><strong>🇧🇩 Bangladesh</strong>56 Purana Paltan (4th Floor), Dhaka-1000<br>Ph: +88 01819 211 461</div>
+        </div>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Products</h4>
-      <a href="/products/small-project-wallpaper-removal-kit">Small Project Kit</a>
-      <a href="/products/large-project-wallpaper-removal-kit">Large Project Kit</a>
-      <a href="/products/professional-wallpaper-removal-kit">Professional Kit</a>
-      <a href="/products/power-solution-wallpaper-stripper">Power Solution</a>
-      <a href="/collections/wallpaper-removal-products">All Products</a>
-    </div>
-    <div class="footer-col">
-      <h4>Help</h4>
-      <a href="/pages/how-to-remove-wallpaper">How to Remove Wallpaper</a>
-      <a href="/pages/faqs">FAQs</a>
-      <a href="/pages/guarantee">Satisfaction Guarantee</a>
-      <a href="/pages/customer-support">Contact Us</a>
-    </div>
-    <div class="footer-col">
-      <h4>Policies</h4>
-      <a href="/pages/shipping-policy">Shipping Policy</a>
-      <a href="/pages/return-policy">Return Policy</a>
-      <a href="/pages/privacy-policy">Privacy Policy</a>
-      <a href="/pages/terms-of-service">Terms of Service</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>Â© 2026 Wallwik SimpleStrip. All rights reserved.</span>
-    <div class="payment-icons">
-      <span>Visa</span>
-      <span>Mastercard</span>
-      <span>Amex</span>
-      <span>Apple Pay</span>
-      <span>Google Pay</span>
-      <span>Shop Pay</span>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Cotton Haven Apparels Australia. All Rights Reserved.</span>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
     </div>
   </div>
 </footer>
 
+<script>
+const els = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)} });
+},{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+els.forEach(el => io.observe(el));
+</script>
 </body>
 </html>
